@@ -15,12 +15,6 @@ Currently it contains some OSRC specifics (which might produce
 working for you, too.
 
 
-See the README
-
-  https://github.com/amd/Tapper-Deployment/blob/master/README
-
-and some comments on github:
-
-  https://github.com/amd/Tapper-Starterkit/pull/1#issuecomment-1315790
-
+See the [README](https://github.com/amd/Tapper-Deployment/blob/master/README)
+and some [comments on github](https://github.com/amd/Tapper-Starterkit/pull/1#issuecomment-1315790)
 for more information.
