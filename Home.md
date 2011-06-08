@@ -2,7 +2,11 @@
 
 ## About
 
-**Tapper** is split into several subprojects - which is good 
+**Tapper** is an infrastructure for all aspects of testing 
+inclusive Operating Systems and Virtualization.
+
+
+It is split into several subprojects - which is good 
 for maintenance. To make it easier to find relevant
 information we will try to centralize and maintain documentation, 
 tutorials, etc. here in this wiki to have a central entry point.
