@@ -1,4 +1,4 @@
-# Welcome to the Tapper wiki!
+# Tapper - Test infrastructure
 
 ## About
 
