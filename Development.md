@@ -12,3 +12,5 @@ into a subdir "local/projects/Tapper/src/" you can do:
 gitmeta-update git://github.com/amd/Tapper devel/tapper-github.gmf ~/local/projects/Tapper/src/
 ```
 
+GitMeta, however, will only __fetch__ remote branches. 
+To merge them locally you still need to do that explicitely.
