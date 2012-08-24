@@ -1,16 +1,16 @@
-# Developing on Tapper
+# Hacking on Tapper
 
-## Follow all Tapper github repositories
+## Dist::Zilla
 
-If you want to checkout the many Tapper libraries from
-github you can use [GitMeta](http://search.cpan.org/~mschilli/GitMeta/lib/GitMeta.pm).
-
-First install GitMeta from CPAN. Then to checkout all Tapper repos 
-into a subdir "local/projects/Tapper/src/" you can do:
+We use [Dist::Zilla](https://github.com/rjbs/dist-zilla) to maintain Tapper libs.
+It's best you install our Plugin bundles:
 
 ```bash
-gitmeta-update git://github.com/amd/Tapper devel/tapper-github.gmf ~/local/projects/Tapper/src/
+cpan Dist::Zilla::PluginBundle::AMD
 ```
 
-GitMeta, however, will only __fetch__ remote branches. 
-To merge them locally you still need to do that explicitely.
+or if you dare a lot more:
+
+```bash
+cpan Task::BeLike::AMD
+```
