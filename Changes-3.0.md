@@ -1,9 +1,9 @@
-# Tapper release 3.0 2011-03-02 (first public release)
+## Tapper release 3.0 2011-03-02 (first public release)
 
 Tapper is an infrastructure for all aspects of testing inclusive
 Operating Systems and Virtualization.
 
-# Tapper contains
+## Tapper contains
 
 * Automation
 * Machine Scheduling
@@ -14,9 +14,9 @@ Operating Systems and Virtualization.
 * Testplan support with TaskJuggler
 * Many use-cases from tracking test results to benchmarking to full OS testing including virtualization
 
-# Feature overview
+## Feature overview
 
-## Automation
+### Automation
 
 * Network boot (PXE + TFTP + NFS)
 * Machine self-setup driven by abstract specfiles
@@ -31,7 +31,7 @@ Operating Systems and Virtualization.
 * Console logging
 * Hardware reset
 
-## Scheduling
+### Scheduling
 
 * Optimize utilization of pools with "not enough" machines for "too many use-cases"
 * Multiplex queues of freely definable use-cases (e.g., Xen, KVM, baremetal kernels, ad-hoc tests, benchmarks) with different bandwidths
@@ -42,7 +42,7 @@ Operating Systems and Virtualization.
 * Auto re-queuing for continuous testing
 * Multi-host scenarios
 
-## Web Application
+### Web Application
 
 * Frontend to 2 databases: testruns and reports
 * Providing a "management view" and high-level test result evaluation
@@ -52,7 +52,7 @@ Operating Systems and Virtualization.
 * Visualize groups of connected results (virtualized neighbour guests)
 * Control start of testruns
 
-## Result Evaluation
+### Result Evaluation
 
 * Programmable complement to the web frontend
 * Allow complex queries on the test result database
@@ -61,20 +61,20 @@ Operating Systems and Virtualization.
 * API allows SQL and XPath like queries in an abstract way
 * Presentation about the query interface at the YAPC::Europe 2009
 
-## Testplan Support
+### Testplan Support
 
 * Testplans combine many Tapper features into concise points of interest
 * Manage testplan hierarchy allowing specfile reuse for complex testplan matrix
 * Interoperation with TaskJuggler on dedicated QA tasks for automatic scheduling and reporting
 * Consequently a complete focused QA life cycle of planning, execution and reporting
 
-## Support for writing tests
+### Support for writing tests
 
 * Format test results based on standard Test Anything Protocol (TAP)
 * Existing standard TAP toolchains available for about 20 programming languages
 * Dedicated Tapper support for Shell, Perl, Python available
 
-## Many use-cases
+### Many use-cases
 
 * Kernel testing (stress, function, reboot)
 * Virtualization Testing (Xen, KVM)
@@ -83,7 +83,7 @@ Operating Systems and Virtualization.
 * Multi-machine scenarios
 * Complex result evaluation
 
-## Technology
+### Technology
 
 * Test Anything Protocol (TAP)
 * Core system written in Perl and CPAN
