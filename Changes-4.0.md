@@ -1,10 +1,10 @@
 ## Tapper release 4.0 codename "Columbo" 2012-05-16
 
-* She's mad at everybody. She's even mad at the ice cream man."Why
+* She's mad at everybody. She's even mad at the ice cream man. "Why
   does the ice cream truck have to come just before lunch or just
   before dinner, spoil the children's appetite?" I have to listen to
   that. I hear that 3 time a week, you know that's 12 times a month.
-  * "The Most Crucial Game" (1972)
+  * Columbo, "The Most Crucial Game" (1972)
 
 ### Automation
 
