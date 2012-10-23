@@ -32,5 +32,3 @@
   * autotest 0.14.x
   * Perl 5.16
   * Catalyst 5.9
-    * throw away BindLex, NEXT
-    * use other Mason view
