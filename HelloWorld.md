@@ -23,6 +23,13 @@ $ perlbrew switch perl-5.16.2
 $ curl -L http://cpanmin.us | perl - App::cpanminus
 ```
 
+## Install libraries
+
+```bash
+sudo apt-get install libsqlite3-dev
+sudo apt-get install libexpat1-dev
+```
+
 ## Install Tapper
 
 ```bash
