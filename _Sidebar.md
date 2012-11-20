@@ -5,7 +5,7 @@ Quick Links
 
 * [[About|Home]]
 * [[Deployment|Tapper-Deployment]]
-* [[HelloWorld|Hello World]] - easiest start
+* [[Hello World|HelloWorld]] - easiest start
 
 ### Release changelogs ###
 
