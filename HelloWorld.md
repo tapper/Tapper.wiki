@@ -118,6 +118,7 @@ For running the tests inclusive reporting their results to the Tapper
 server (defined by ```$TAPPER_REPORT_SERVER```) you execute them
 directly:
 
+    $ t/basic/example-01-basic.t
     $ for t in $(find t/ -name "*.t") ; do $t ; done
 
 ### More info
