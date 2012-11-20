@@ -124,8 +124,7 @@ directly:
 ### More info
 
 The utility libraries should be accessible, here we made
-```tapper-autoreport``` directly available. See
-http://github.com/tapper/Tapper-autoreport for more.
+*tapper-autoreport* directly available. See http://github.com/tapper/Tapper-autoreport for more.
 
 
 ## Evaluate tests
