@@ -1,17 +1,6 @@
 # Upgrading Tapper
 
-## Overview
-
-1. You should get Tapper installed using the Starterkit.
-
-2. Get the Tapper-Deployment project.
-
-3. Upgrade.
-
-## Install Tapper for the 1st time
-
-To install Tapper for the first time follow the
-[Starterkit instructions](https://github.com/amd/Tapper-Starterkit/blob/master/README).
+We also use Tapper-Deployment for upgrading.
 
 ## Checkout the Tapper-Deployment project
 
