@@ -20,7 +20,7 @@ $ source ~/perl5/perlbrew/etc/bashrc
   # (and also add this line to your ~/.bashrc)
 $ perlbrew install perl-5.16.2
 $ perlbrew switch perl-5.16.2
-$ curl -L http://cpanmin.us | perl - --sudo App::cpanminus
+$ curl -L http://cpanmin.us | perl - App::cpanminus
 ```
 
 ## Install Tapper
