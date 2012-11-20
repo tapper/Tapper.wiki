@@ -35,8 +35,22 @@ sudo apt-get install libz-dev
 
 ## Install Tapper
 
+Some workarounds, until we know better:
+
+```bash
+cpanm --force Template::Plugin::Autoformat
+```
+
+Now we go on normally:
+
 ```bash
 $ cpanm Task::Tapper::Hello::World
+```
+
+And another workaround:
+```bash
+$ cpanm TAPPER/Tapper-Cmd-4.1.1.tar.gz
+$ cpanm TAPPER/Tapper-CLI-4.1.1.tar.gz
 ```
 
 # Initialize Tapper
