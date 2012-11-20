@@ -180,4 +180,4 @@ That was the easy part - everything without automation.
 
 To deploy a full automation to run a server pool
 for Linux kernel and virtualization, you should discuss your use-case
-at IRC irc.freenode.net/#tapper or try [[Tapper-Deployment][Deployment]].
+at IRC irc.freenode.net/#tapper or try [[Deployment|Tapper-Deployment]].
