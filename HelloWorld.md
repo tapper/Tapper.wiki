@@ -29,6 +29,7 @@ $ curl -L http://cpanmin.us | perl - App::cpanminus
 ```bash
 sudo apt-get install libsqlite3-dev
 sudo apt-get install libexpat1-dev
+sudo apt-get install libxml2-dev
 ```
 
 ## Install Tapper
