@@ -2,7 +2,7 @@
 
 1. Build a Tapper from CPAN only
 
-2. Initialize a ~/.tapper/ with user-config and example subdirs
+2. Initialize a ~/.tapper/ with user-config, SQLite databases and examples
 
 3. Run the central daemons for collecting test reports and the query api
 
