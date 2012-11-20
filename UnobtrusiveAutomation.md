@@ -19,3 +19,21 @@ $ cpanm Tapper::MCP::MessageReceiver
 ```
 
 # Reconfigure Tapper
+
+# Run Tapper
+
+## Start Tapper daemons
+
+You need several daemons running, e.g. in several terminals.
+
+* Automation - Master control program
+
+```bash
+  $ tapper-mcp
+```
+
+* Automation - event queue
+
+```bash
+  $ tapper-mcp-messagereceiver
+```
