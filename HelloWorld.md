@@ -95,8 +95,7 @@ them to our localhost:
 
 
 ```bash
-  $ cd $HOME/.tapper/hello-world/00-set-environment
-  $ source local-tapper-env.inc
+  $ source $HOME/.tapper/hello-world/00-set-environment/local-tapper-env.inc
 ```
 
 ### Run example tests and report results
