@@ -49,6 +49,13 @@ You need two automation daemons running, e.g. in several terminals.
   $ tapper-mcp-messagereceiver
 ```
 
+# Create hosts
+
+```bash
+  $ tapper-testrun newhost --name nobel
+  $ tapper-testrun newhost --name einstein
+```
+
 # Create a testplan
 
 **Note to early adopters:** 
