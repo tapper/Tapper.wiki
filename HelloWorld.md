@@ -49,12 +49,6 @@ Now we go on normally:
 $ cpanm Task::Tapper::Hello::World
 ```
 
-And another workaround:
-```bash
-$ cpanm TAPPER/Tapper-Cmd-4.1.1.tar.gz
-$ cpanm TAPPER/Tapper-CLI-4.1.1.tar.gz
-```
-
 # Initialize Tapper
 
 ```bash
