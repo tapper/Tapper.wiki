@@ -40,6 +40,7 @@ Some workarounds, until we know better:
 
 ```bash
 cpanm --force Template::Plugin::Autoformat
+cpanm SCHWIGON/Net-SSH-Perl-1.34.1.tar.gz
 ```
 
 Now we go on normally:
