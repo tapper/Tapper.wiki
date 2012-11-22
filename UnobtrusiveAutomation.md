@@ -23,11 +23,15 @@ $ cpanm Tapper::MCP::MessageReceiver
 **That's just for early adopters, adapt to latest changes:**
 
 ```bash
-$ rm -f ~/.tapper/tapper.cfg
-$ tapper init --default
+$ cpanm TAPPER/Tapper-MCP-MessageReceiver-4.1.3.tar.gz
+$ cpanm TAPPER/Tapper-Cmd-4.1.2.tar.gz
+$ cpanm TAPPER/Tapper-Config-4.1.2.tar.gz
+$ cpanm TAPPER/Tapper-CLI-4.1.2.tar.gz
+$ rm -f ~/.tapper/tapper.cfg     # to regenerate it
+$ tapper init --default          # does not overwrite existing files
 ```
 
-# Run Tapper
+# Run Tapper automation
 
 ## Start Tapper daemons
 
