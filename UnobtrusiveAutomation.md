@@ -60,11 +60,11 @@ We should now have a small pool organized in 2 queues:
         2 |  hawking |            |      active |       free |         | x86
         5 |      hug |            |      active |       free |         | arm
         3 |   newton |            |      active |       free |         | x86
-
+```
 
 # Create a testplan
 
-Testplans are targeting a special use-case on special machines.
+Testplans are usually a complex but targeted config.
 
 * View self documentation of a testplan:
 ```bash
@@ -90,6 +90,12 @@ Testplans are targeting a special use-case on special machines.
 ```bash
   $ tapper-testrun list --schedule --verbose
 ```
+
+or at http://localhost:3000/tapper/testruns
+
+# View results
+
+at http://localhost:3000/tapper/reports
 
 # Done.
 
