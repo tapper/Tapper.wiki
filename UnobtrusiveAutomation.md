@@ -64,25 +64,20 @@ We should now have a small pool organized in 2 queues:
 
 # Create a testplan
 
-Testplans are usually a complex but targeted config.
+Testplans are usually a complex but targeted config over multiple machines and tests.
 
 * View self documentation of a testplan:
 ```bash
   $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example01 -g
 ```
 
-* Dryrun the testplan to review its details (for experts):
-```bash
-  $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example01 -n
-```
-
 * Enqueue the testplan:
 ```bash
-  $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example01 --machines=einstein,hawking,newton
+  $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example01
 ```
 
 * Enqueue another testplan
-  $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example02 --machines=ali,hug,dekkers
+  $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example02
 ```
 
 # View currently scheduled testruns:
