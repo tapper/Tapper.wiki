@@ -117,6 +117,10 @@ directly:
     $ t/basic/example-01-basic.t
     $ for t in $(find t/ -name "*.t") ; do $t ; done
 
+Just for later examples let's generate a series of fake benchmarks:
+
+    $ for i in $(seq 1 5) ; do t/basic/example-03-benchmarks.t ; done
+
 ### More info
 
 The utility libraries should be accessible, here we made
@@ -189,7 +193,5 @@ template language.
 # Done.
 
 That was the easy part - everything without automation.
-
-To deploy a full automation to run a server pool
-for Linux kernel and virtualization, you should discuss your use-case
-at IRC irc.freenode.net/#tapper or try [[Deployment|Tapper-Deployment]].
+Feel free to continue at [[UnobtrusiveAutomation]] which
+should get you a first glance of automatically scheduling test runs.
