@@ -52,31 +52,28 @@ You need two automation daemons running, e.g. in several terminals.
 # Create hosts
 
 ```bash
-  $ tapper-testrun newhost --name nobel
   $ tapper-testrun newhost --name einstein
+  $ tapper-testrun newhost --name hawking
+  $ tapper-testrun newhost --name turing
+  $ tapper-testrun newhost --name ali
 ```
 
 # Create a testplan
 
-**Note to early adopters:** 
-   These are complex testruns not yet expected to work when executed because they assume OSRC-style automation - but we can experiment with some features already:
-
 * View self documentation of a testplan:
 ```bash
-  $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/kernel/generic/test -g
+  $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example01 -g
 ```
 
 * Dryrun the testplan to review its details (for experts): 
 ```bash
-  $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/kernel/generic/test -n
+  $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example01 -n
 ```
 
 * Enqueue the testplan (respectively its resulting testruns, which can be many):
 ```bash
-  $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/kernel/generic/test
+  $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example01
 ```
-
-**Note to early adopters:** The last command will schedule testruns from the testplan but they will not yet be executed because we have not prepared matching machines yet. But it does not hurt to execute this command.
 
 # View currently scheduled testruns:
 
@@ -84,4 +81,10 @@ You need two automation daemons running, e.g. in several terminals.
   $ tapper-testrun list --schedule --verbose
 ```
 
-(To be continued, renormalist needs sleep now...)
+
+
+# Done.
+
+To deploy a full heavy weight automation to run a server pool
+for Linux kernel and virtualization, you should discuss your use-case
+at IRC irc.freenode.net/#tapper or try [[Deployment|Tapper-Deployment]].
