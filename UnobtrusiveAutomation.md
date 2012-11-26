@@ -5,30 +5,8 @@ This is a follow-up to [[HelloWorld]]. Get this first and then come back here.
 
 # Install scheduler
 
-A workaround first:
-
 ```bash
-$ cpanm SCHWIGON/Net-SSH-Perl-1.34.1.tar.gz
-```
-
-Continue the normal way:
-
-```bash
-$ cpanm Tapper::MCP
-$ cpanm Tapper::MCP::MessageReceiver
-```
-
-# Reconfigure Tapper
-
-**That's just for early adopters, adapt to latest changes:**
-
-```bash
-$ cpanm TAPPER/Tapper-MCP-MessageReceiver-4.1.3.tar.gz
-$ cpanm TAPPER/Tapper-Cmd-4.1.2.tar.gz
-$ cpanm TAPPER/Tapper-Config-4.1.2.tar.gz
-$ cpanm TAPPER/Tapper-CLI-4.1.2.tar.gz
-$ rm -f ~/.tapper/tapper.cfg     # to regenerate it
-$ tapper init --default          # does not overwrite existing files
+$ cpanm Task::Tapper::Hello::World::Automation
 ```
 
 # Run Tapper automation
@@ -49,14 +27,40 @@ You need two automation daemons running, e.g. in several terminals.
   $ tapper-mcp-messagereceiver
 ```
 
-# Create hosts
+# Create some queues
+
+(There is also always a default 'AdHoc' queue.)
 
 ```bash
-  $ tapper-testrun newhost --name einstein
-  $ tapper-testrun newhost --name hawking
-  $ tapper-testrun newhost --name turing
-  $ tapper-testrun newhost --name ali
+  $ tapper-testrun newqueue --name x86 --priority=100
+  $ tapper-testrun newqueue --name arm --priority=100
 ```
+
+# Create some hosts
+
+```bash
+  $ tapper-testrun newhost --active --queue x86 --name einstein
+  $ tapper-testrun newhost --active --queue x86 --name hawking
+  $ tapper-testrun newhost --active --queue x86 --name newton
+
+  $ tapper-testrun newhost --active --queue arm --name ali
+  $ tapper-testrun newhost --active --queue arm --name hug
+  $ tapper-testrun newhost --active --queue arm --name dekkers
+```
+
+We should now have a small pool organized in 2 queues:
+
+```bash
+  $ tapper-testrun listhost -v
+       ID |     Name | Features   |      Active | Testrun ID | Comment | Queues
+    ===========================================================================
+        4 |      ali |            |      active |       free |         | arm
+        6 |  dekkers |            |      active |       free |         | arm
+        1 | einstein |            |      active |       free |         | x86
+        2 |  hawking |            |      active |       free |         | x86
+        5 |      hug |            |      active |       free |         | arm
+        3 |   newton |            |      active |       free |         | x86
+
 
 # Create a testplan
 
@@ -85,6 +89,15 @@ You need two automation daemons running, e.g. in several terminals.
 
 # Done.
 
-To deploy a full heavy weight automation to run a server pool
+That was an easy introduction to the automation. Here we started
+our testruns locally. 
+
+Tapper can also set up machines from scratch by letting them
+boot via NFS and TFTP, let them self-install, reboot and execute its tests.
+Tapper provides several approaches: a built-in image-based installer,
+autoyast/kickstart/debinstall integration, and via Cobbler.
+However, this requires some configuration on your network infrastructure.
+
+To deploy such a full heavy weight automation to run a server pool
 for Linux kernel and virtualization, you should discuss your use-case
-at IRC irc.freenode.net/#tapper or try [[Deployment|Tapper-Deployment]].
+at IRC irc.freenode.net/#tapper and have a look at [[Deployment|Tapper-Deployment]].
