@@ -77,6 +77,7 @@ Testplans are usually a complex but targeted config over multiple machines and t
 ```
 
 * Enqueue another testplan
+```bash
   $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example02
 ```
 
