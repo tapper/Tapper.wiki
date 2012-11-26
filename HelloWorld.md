@@ -41,6 +41,7 @@ Some workarounds, until we know better:
 ```bash
 cpanm --force Template::Plugin::Autoformat
 cpanm SCHWIGON/Net-SSH-Perl-1.34.1.tar.gz
+cpanm Catalyst::Action::RenderView
 ```
 
 Now we go on normally:
