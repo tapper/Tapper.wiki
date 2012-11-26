@@ -1,7 +1,7 @@
 # Overview
 
 
-This is a follow-up to [[HelloWorld]]. Get this first and then come back here.
+This is a follow-up to [[HelloWorld]]. Prepare that first and then come back here.
 
 # Install scheduler
 
@@ -13,7 +13,7 @@ $ cpanm Task::Tapper::Hello::World::Automation
 
 ## Start Tapper daemons
 
-You need two automation daemons running, e.g. in several terminals.
+You need two automation daemons running, e.g. in several terminals/screen/tmux.
 
 * Automation - Master control program
 
@@ -64,19 +64,25 @@ We should now have a small pool organized in 2 queues:
 
 # Create a testplan
 
+Testplans are targeting a special use-case on special machines.
+
 * View self documentation of a testplan:
 ```bash
   $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example01 -g
 ```
 
-* Dryrun the testplan to review its details (for experts): 
+* Dryrun the testplan to review its details (for experts):
 ```bash
   $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example01 -n
 ```
 
-* Enqueue the testplan (respectively its resulting testruns, which can be many):
+* Enqueue the testplan:
 ```bash
-  $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example01
+  $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example01 --machines=einstein,hawking,newton
+```
+
+* Enqueue another testplan
+  $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example02 --machines=ali,hug,dekkers
 ```
 
 # View currently scheduled testruns:
@@ -84,8 +90,6 @@ We should now have a small pool organized in 2 queues:
 ```bash
   $ tapper-testrun list --schedule --verbose
 ```
-
-
 
 # Done.
 
