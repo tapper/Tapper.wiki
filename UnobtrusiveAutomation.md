@@ -32,8 +32,8 @@ You need two automation daemons running, e.g. in several terminals/screen/tmux.
 (There is also always a default 'AdHoc' queue.)
 
 ```bash
-  $ tapper-testrun newqueue --name x86 --priority=100
-  $ tapper-testrun newqueue --name arm --priority=100
+  $ tapper-testrun newqueue --name x86 --priority=100 --active
+  $ tapper-testrun newqueue --name arm --priority=100 --active
 ```
 
 # Create some hosts
