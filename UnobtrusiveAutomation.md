@@ -68,17 +68,17 @@ Testplans are usually a complex but targeted config over multiple machines and t
 
 * View self documentation of a testplan:
 ```bash
-  $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example01 -g
+  $ tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example01 -g
 ```
 
 * Enqueue the testplan:
 ```bash
-  $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example01
+  $ tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example01
 ```
 
 * Enqueue another testplan
 ```bash
-  $ tapper testplan-new tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example02
+  $ tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example02
 ```
 
 # View currently scheduled testruns:
