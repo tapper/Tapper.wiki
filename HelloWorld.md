@@ -13,6 +13,18 @@ Essentially it's the test result database without automation.
 
 # Install
 
+## Install libraries
+
+```bash
+sudo apt-get install gcc
+sudo apt-get install make
+sudo apt-get install libsqlite3-dev
+sudo apt-get install libexpat1-dev
+sudo apt-get install libxml2-dev
+sudo apt-get install libz-dev
+sudo apt-get install libgmp-dev
+```
+
 ## Install your own Perl
 
 ```bash
@@ -22,16 +34,6 @@ $ source ~/perl5/perlbrew/etc/bashrc
 $ perlbrew install perl-5.16.2
 $ perlbrew switch perl-5.16.2
 $ curl -L http://cpanmin.us | perl - App::cpanminus
-```
-
-## Install libraries
-
-```bash
-sudo apt-get install libsqlite3-dev
-sudo apt-get install libexpat1-dev
-sudo apt-get install libxml2-dev
-sudo apt-get install libz-dev
-sudo apt-get install libgmp-dev
 ```
 
 ## Install Tapper
