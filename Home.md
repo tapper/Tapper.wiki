@@ -60,6 +60,10 @@ with
 * TaskJuggler
 * any TAP emitters
 
+#### Try for youself
+* https://github.com/tapper/Tapper/wiki/HelloWorld
+* https://github.com/tapper/Tapper/wiki/UnobtrusiveAutomation
+
 #### Related material
 
 * [Overview](http://www.amd64.org/fileadmin/user_upload/pub/linuxcon_eu_2011_linux_and_virtualization_testing_with_tapper.pdf)
