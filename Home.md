@@ -60,7 +60,7 @@ with
 * TaskJuggler
 * any TAP emitters
 
-#### Try for youself
+#### Try for yourself
 * https://github.com/tapper/Tapper/wiki/HelloWorld
 * https://github.com/tapper/Tapper/wiki/UnobtrusiveAutomation
 
