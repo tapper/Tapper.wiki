@@ -6,7 +6,7 @@ This is a follow-up to [[HelloWorld]]. Prepare that first and then come back her
 # Install scheduler
 
 ```bash
-$ cpanm Task::Tapper::Hello::World::Automation
+cpanm Task::Tapper::Hello::World::Automation
 ```
 
 # Run Tapper automation
@@ -18,13 +18,13 @@ You need two automation daemons running, e.g. in several terminals/screen/tmux.
 * Automation - Master control program
 
 ```bash
-  $ tapper-mcp
+tapper-mcp
 ```
 
 * Automation - event queue
 
 ```bash
-  $ tapper-mcp-messagereceiver
+tapper-mcp-messagereceiver
 ```
 
 # Create some queues
@@ -32,34 +32,34 @@ You need two automation daemons running, e.g. in several terminals/screen/tmux.
 (There is also always a default 'AdHoc' queue.)
 
 ```bash
-  $ tapper-testrun newqueue --name x86 --priority=100 --active
-  $ tapper-testrun newqueue --name arm --priority=100 --active
+tapper-testrun newqueue --name x86 --priority=100 --active
+tapper-testrun newqueue --name arm --priority=100 --active
 ```
 
 # Create some hosts
 
 ```bash
-  $ tapper-testrun newhost --active --queue x86 --name einstein
-  $ tapper-testrun newhost --active --queue x86 --name hawking
-  $ tapper-testrun newhost --active --queue x86 --name newton
+tapper-testrun newhost --active --queue x86 --name einstein
+tapper-testrun newhost --active --queue x86 --name hawking
+tapper-testrun newhost --active --queue x86 --name newton
 
-  $ tapper-testrun newhost --active --queue arm --name ali
-  $ tapper-testrun newhost --active --queue arm --name hug
-  $ tapper-testrun newhost --active --queue arm --name dekkers
+tapper-testrun newhost --active --queue arm --name ali
+tapper-testrun newhost --active --queue arm --name hug
+tapper-testrun newhost --active --queue arm --name dekkers
 ```
 
 We should now have a small pool organized in 2 queues:
 
 ```bash
-  $ tapper-testrun listhost -v
-       ID |     Name | Features   |      Active | Testrun ID | Comment | Queues
-    ===========================================================================
-        4 |      ali |            |      active |       free |         | arm
-        6 |  dekkers |            |      active |       free |         | arm
-        1 | einstein |            |      active |       free |         | x86
-        2 |  hawking |            |      active |       free |         | x86
-        5 |      hug |            |      active |       free |         | arm
-        3 |   newton |            |      active |       free |         | x86
+tapper-testrun listhost -v
+   ID |     Name | Features   |      Active | Testrun ID | Comment | Queues
+===========================================================================
+    4 |      ali |            |      active |       free |         | arm
+    6 |  dekkers |            |      active |       free |         | arm
+    1 | einstein |            |      active |       free |         | x86
+    2 |  hawking |            |      active |       free |         | x86
+    5 |      hug |            |      active |       free |         | arm
+    3 |   newton |            |      active |       free |         | x86
 ```
 
 # Create a testplan
@@ -68,23 +68,23 @@ Testplans are usually a complex but targeted config over multiple machines and t
 
 * View self documentation of a testplan:
 ```bash
-  $ tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example01 -g
+tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example01 -g
 ```
 
 * Enqueue the testplan:
 ```bash
-  $ tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example01
+tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example01
 ```
 
 * Enqueue another testplan
 ```bash
-  $ tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example02
+tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example02
 ```
 
 # View currently scheduled testruns:
 
 ```bash
-  $ tapper-testrun list --schedule --verbose
+tapper-testrun list --schedule --verbose
 ```
 
 or at http://localhost:3000/tapper/testruns
