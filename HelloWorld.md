@@ -31,8 +31,8 @@ sudo apt-get install libgmp-dev
 $ curl -kL http://install.perlbrew.pl | bash
 $ source ~/perl5/perlbrew/etc/bashrc
   # (and also add this line to your ~/.bashrc)
-$ perlbrew install perl-stable
-$ perlbrew switch perl-stable
+$ perlbrew install perl-5.16.3
+$ perlbrew switch perl-5.16.3
 $ curl -L http://cpanmin.us | perl - App::cpanminus
 ```
 
