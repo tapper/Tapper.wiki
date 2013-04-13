@@ -43,6 +43,7 @@ Some workarounds, until we know better:
 ```bash
 cpanm --force Template::Plugin::Autoformat
 cpanm Catalyst::Action::RenderView
+cpanm SCHWIGON/TAP-Harness-Archive-0.15.tar.gz
 ```
 
 Now we go on normally:
