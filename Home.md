@@ -18,17 +18,17 @@ inclusive Operating Systems and Virtualization.
 
 #### Tapper originated...
 
-at AMD's [Operating System Research Center](http://amd64.org) where it
-serves as umbrella for all QA. It integrates 10+ years of QA know-how
-and Linux testing expertise since 2008. It also provides the
-technology behind the Perl benchmarking infrastructure
-[Perl::Formance](http://perlformance.net).
+at AMD's [Operating System Research Center](http://developer.amd.com/tools-and-sdks/open-source/tapper/)
+where it served as umbrella for all QA. It integrates 10+ years of QA know-how
+and Linux testing expertise since 2008. As of 2014 it is in active use
+and development at AWS. It also provides the technology behind the
+Perl benchmarking infrastructure [Perl::Formance](http://perlformance.net).
 
 #### Tapper provides...
 
 * extreme continuous integration through setting up complete machines
   from scratch, either image-based or via kickstart/autoyast/preseed.
-* alternative easy ssh-based test invocation
+* alternative easy local or ssh-based test invocation
 * test facilities for the Linux kernel, virtualization based on Xen
   and KVM, and running in simulators (like simnow)
 * support for lots of other scenarios, like suspend/resume or distributed
@@ -60,7 +60,7 @@ with
 * TaskJuggler
 * any TAP emitters
 
-#### Try for yourself
+#### Try it
 * https://github.com/tapper/Tapper/wiki/HelloWorld
 * https://github.com/tapper/Tapper/wiki/UnobtrusiveAutomation
 
