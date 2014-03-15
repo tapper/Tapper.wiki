@@ -73,4 +73,4 @@ with
 * [Query API](http://tapper-testing.org/docs/yapc_eu_2009_cinderella_tap.pdf)
   at YAPC::EU 2009
 * [Tapper manual](http://tapper-testing.org/docs/tapper-manual.pdf)
-
+* Video netcast about Tapper at Randal Schwartz' [FLOSS weekly](http://twit.tv/show/floss-weekly/241)
