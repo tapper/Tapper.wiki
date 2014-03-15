@@ -27,7 +27,7 @@ Changes for the next release (currently ongoing):
   * more powerfull filters
   * maintain continuous rotation in WebUI (pause, continue, delete, clone)
 * General refactoring
-  * Tapper-autoreport/bash-test-utils - less dependent on Tapper
+  * Tapper-autoreport/bash-test-utils - better separation from Tapper via plugins/hooks
   * Hacking - raw SQL support for optional performance tweaks
   * more plugin'ification, to separate internal systems
   * merged the two databases, which makes the automation layer better integrated
