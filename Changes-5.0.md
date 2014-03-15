@@ -9,7 +9,6 @@ Changes for the next release (currently ongoing):
 * Scale-up
   * to millions of testruns, reports, and data points
   * thousands of testruns running at the same time
-  * especially in WebUI
   * dedicated MySQL optimizations
 * Pool hosts
   * hide multiple "anonymous" machines behind a single machine name
@@ -22,12 +21,15 @@ Changes for the next release (currently ongoing):
   * merged feature set with "interdependent scenarios"
   * better preview/debugging support
   * REST api to submit tests and testplans
-* UI improvements
-  * navigation by date
-  * more powerfull filters
-  * maintain continuous rotation in WebUI (pause, continue, delete, clone)
+* Web UI improvements
+  * modernized (yes, more Javascript)
+  * optimizations for speed and traffic
+  * more powerful navigation and filters
+  * UI to maintain continuous testrun rotation (pause, continue, edit, delete, clone)
+* Tapper-autoreport/bash-test-utils
+  * better separation from Tapper via plugins/hooks
+  * support Tapper benchmarking
 * General refactoring
-  * Tapper-autoreport/bash-test-utils - better separation from Tapper via plugins/hooks
   * Hacking - raw SQL support for optional performance tweaks
   * more plugin'ification, to separate internal systems
   * merged the two databases, which makes the automation layer better integrated
