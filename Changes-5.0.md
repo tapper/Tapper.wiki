@@ -6,7 +6,7 @@ Changes for the next release (currently ongoing):
   * dedicated query api to fetch data points by key/values
   * native charting in Web UI (to replace 100% of codespeed and typical gnuplot uses)
   * REST-like data export of those data
-* speed-up to millions of testruns, reports, and data points
+* Scale-up to millions of testruns, reports, and data points
   * especially in WebUI
   * dedicated MySQL optimizations
 * "host pools"
@@ -19,3 +19,7 @@ Changes for the next release (currently ongoing):
 * REST api to submit tests and testplans
 * merged the 2 databases into 1
   * reports framework and automation more tied together
+* General refactoring
+  * Tapper-autoreport/bash-test-utils - less dependent on Tapper
+  * Hacking - raw SQL support for optional performance tweaks
+  * more plugin'ification, to separate internal systems
