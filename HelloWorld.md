@@ -1,7 +1,8 @@
 # Overview
 # Overview
 
-1. Build a Tapper from CPAN only
+1. Build a Tapper from CPAN onlycpanm Catalyst::Action::RenderView
+
 
 2. Initialize a ~/.tapper/ with user-config, SQLite databases and examples
 
@@ -42,9 +43,9 @@ Some workarounds, until we know better:
 
 ```bash
 cpanm --force Template::Plugin::Autoformat
-cpanm Catalyst::Action::RenderView
 cpanm JSON
 cpanm Type::Tiny
+cpanm Catalyst::Action::RenderView
 cpanm TAP::Harness::Archive
 ```
 
