@@ -43,6 +43,8 @@ Some workarounds, until we know better:
 ```bash
 cpanm --force Template::Plugin::Autoformat
 cpanm Catalyst::Action::RenderView
+cpanm JSON
+cpanm Type::Tiny
 cpanm TAP::Harness::Archive
 ```
 
