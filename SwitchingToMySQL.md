@@ -21,7 +21,7 @@ Here we
 
 ## Optional: drop existing Tapper database
 
-Careful!
+**Careful!**
 
 If you want to delete an existing database, then do that:
 
@@ -111,14 +111,13 @@ benchmarkanything:
 
 ## Re-initialize Tapper with the new databases
 
+**Careful!**
+
 ```bash
   $ tapper init --defaults
   [... many lines with "SKIP...already exists"]
-  dsn: DBI:mysql:database=tapper
-     Really delete all existing content and initialize from scratch (y/N)? y
+  REALLY DROP AND RE-CREATE DATABASE TABLES [DBI:mysql:database=tapper] (y/N)? y
   REALLY DROP AND RE-CREATE DATABASE TABLES [DBI:mysql:database=benchmarkanything] (y/N): y
-  
-  
 ```
 
 # Clean up
