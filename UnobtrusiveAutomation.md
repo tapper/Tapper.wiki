@@ -107,3 +107,8 @@ However, this requires some configuration on your network infrastructure.
 To deploy such a full heavy weight automation to run a server pool
 for Linux kernel and virtualization, you should discuss your use-case
 at IRC irc.freenode.net/#tapper and have a look at [[Deployment|Tapper-Deployment]].
+
+
+# Switching to MySQL
+
+Before you start filling the database with serious data, remember to early [[switch to MySQL | SwitchingToMySQL]].
