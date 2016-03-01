@@ -28,6 +28,7 @@ If you want to delete an existing database, then do that:
 ```bash
   $ mysql -u root -p
   $ mysql> drop database tapper;
+  $ mysql> drop database benchmarkanything;
 ```
 
 ## Create Tapper database
