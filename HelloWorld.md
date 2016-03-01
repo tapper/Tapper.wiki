@@ -2,8 +2,7 @@
 
 # Overview
 
-1. Build a Tapper from CPAN onlycpanm Catalyst::Action::RenderView
-
+1. Build a Tapper from CPAN only
 
 2. Initialize a ~/.tapper/ with user-config, SQLite databases and examples
 
@@ -201,3 +200,7 @@ template language.
 That was the easy part - everything without automation.
 Feel free to continue at [[UnobtrusiveAutomation]] which
 should get you a first glance of automatically scheduling test runs.
+
+# Switching to MySQL
+
+Before you start filling the database with serious data, remember to early [[switch to MySQL | SwitchingToMySQL]].
