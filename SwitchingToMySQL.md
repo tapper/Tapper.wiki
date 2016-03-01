@@ -41,6 +41,17 @@ If you want to delete an existing database, then do that:
     mysql> quit;
 ```
 
+## Create BenchmarkAnything database
+
+```bash
+  $ mysql -u root -p
+  $ mysql> create database if not exists benchmarkanything;
+    mysql> create user 'benchmarker'@'localhost' identified by 'secret';
+    mysql> grant all privileges on benchmarkanything.* to 'benchmarker'@'localhost';
+    mysql> flush privileges;
+    mysql> quit;
+```
+
 # Reconfigure Tapper
 
 Edit ```~/.tapper/tapper.cfg``` in 2 places:
