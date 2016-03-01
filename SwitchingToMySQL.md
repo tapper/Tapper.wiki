@@ -114,7 +114,7 @@ benchmarkanything:
 **Careful!**
 
 ```bash
-  $ tapper init --defaults
+  $ tapper init --default
   [... many lines with "SKIP...already exists"]
   REALLY DROP AND RE-CREATE DATABASE TABLES [DBI:mysql:database=tapper] (y/N)? y
   REALLY DROP AND RE-CREATE DATABASE TABLES [DBI:mysql:database=benchmarkanything] (y/N): y
