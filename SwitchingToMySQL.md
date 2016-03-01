@@ -13,8 +13,26 @@ Here we
 
 # Prepare MySQL
 
+## Install MySQL
+
 ```bash
   $ sudo apt-get install mysql-server-5.6 mysql-client-5.6
+```
+
+## Optional: drop existing Tapper database
+
+Careful!
+
+If you want to delete an existing database, then do that:
+
+```bash
+  $ mysql -u root -p
+  $ mysql> drop database tapper;
+```
+
+## Create Tapper database
+
+```bash
   $ mysql -u root -p
   $ mysql> create database if not exists tapper;
     mysql> create user 'tapper'@'localhost' identified by 'verysecret';
