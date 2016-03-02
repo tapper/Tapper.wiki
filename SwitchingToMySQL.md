@@ -35,10 +35,8 @@ If you want to delete an existing database, then do that:
 
 ```bash
   $ mysql -u root -p
-  $ mysql> create database if not exists tapper;
-    mysql> create user 'tapper'@'localhost' identified by 'verysecret';
-    mysql> grant all privileges on tapper.* to 'tapper'@'localhost';
-    mysql> flush privileges;
+  $ mysql> create database if not exists tapper CHARACTER SET utf8 COLLATE utf8_general_ci;
+    mysql> grant all on `tapper`.* to `tapper`@localhost identified by 'verysecret';
     mysql> quit;
 ```
 
@@ -46,10 +44,8 @@ If you want to delete an existing database, then do that:
 
 ```bash
   $ mysql -u root -p
-  $ mysql> create database if not exists benchmarkanything;
-    mysql> create user 'benchmarker'@'localhost' identified by 'secret';
-    mysql> grant all privileges on benchmarkanything.* to 'benchmarker'@'localhost';
-    mysql> flush privileges;
+  $ mysql> create database if not exists benchmarkanything CHARACTER SET utf8 COLLATE utf8_general_ci;
+    mysql> grant all on `benchmarkanything`.* to `benchmarker`@localhost identified by 'secret';
     mysql> quit;
 ```
 
