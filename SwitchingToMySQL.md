@@ -44,7 +44,7 @@ If you want to delete an existing database, then do that:
 
 ```bash
   $ mysql -u root -p
-  $ mysql> drop database tapper;
+  $ mysql> drop database testrundb;
   $ mysql> drop database benchmarkanything;
 ```
 
@@ -52,8 +52,8 @@ If you want to delete an existing database, then do that:
 
 ```bash
   $ mysql -u root -p
-  $ mysql> create database if not exists tapper CHARACTER SET utf8 COLLATE utf8_general_ci;
-    mysql> grant all on `tapper`.* to `tapper`@localhost identified by 'verysecret';
+  $ mysql> create database if not exists testrundb CHARACTER SET utf8 COLLATE utf8_general_ci;
+    mysql> grant all on `testrundb`.* to `tapper`@localhost identified by 'verysecret';
     mysql> quit;
 ```
 
@@ -78,7 +78,7 @@ Find this piece:
 database:
   TestrunDB:
     dsn: dbi:SQLite:dbname=...
-    #dsn: DBI:mysql:database=tapper
+    #dsn: DBI:mysql:database=testrundb
     #user: tapper
     #password: verysecret
 ```
@@ -89,7 +89,7 @@ and modify it to look like this:
 database:
   TestrunDB:
     #dsn: dbi:SQLite:dbname=...
-    dsn: DBI:mysql:database=tapper
+    dsn: DBI:mysql:database=testrundb
     user: tapper
     password: verysecret
 ```
@@ -141,7 +141,7 @@ benchmarkanything:
 ```bash
   $ tapper init --default
   [... many lines with "SKIP...already exists"]
-  REALLY DROP AND RE-CREATE DATABASE TABLES [DBI:mysql:database=tapper] (y/N)? y
+  REALLY DROP AND RE-CREATE DATABASE TABLES [DBI:mysql:database=testrundb] (y/N)? y
   REALLY DROP AND RE-CREATE DATABASE TABLES [DBI:mysql:database=benchmarkanything] (y/N): y
 ```
 
