@@ -1,10 +1,10 @@
-(Last verified at 2015-12-01 by @renormalist)
+(Last verified at 2016-03-03 by [renormalist](https://github.com/renormalist))
 
 # Overview
 
 1. Build a Tapper from CPAN only
 
-2. Initialize a ~/.tapper/ with user-config, SQLite databases and examples
+2. Initialize a ~/.tapper/ with user config, SQLite databases and examples
 
 3. Run the central daemons for collecting test reports and the query api
 
