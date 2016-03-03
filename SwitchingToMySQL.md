@@ -19,6 +19,23 @@ Here we
   $ sudo apt-get install mysql-server-5.6 mysql-client-5.6
 ```
 
+## Prepare MySQL for UTF-8 needs
+
+Add these lines into your /etc/mysql/my.cnf under the ```[mysqld]``` group:
+
+```ini
+[mysqld]
+innodb_large_prefix = on
+innodb_file_per_table = on
+innodb_file_format = Barracuda
+```
+
+and restart mysql, e.g., with:
+
+```bash
+  $ sudo /etc/init.d/mysql restart
+```
+
 ## Optional: drop existing Tapper database
 
 **Careful!**
