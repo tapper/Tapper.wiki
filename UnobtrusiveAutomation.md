@@ -32,26 +32,26 @@ tapper-mcp-messagereceiver
 (There is also always a default 'AdHoc' queue.)
 
 ```bash
-tapper-testrun newqueue --name x86 --priority=100 --active
-tapper-testrun newqueue --name arm --priority=100 --active
+tapper queue-new --name x86 --priority=100 --active
+tapper queue-new --name arm --priority=100 --active
 ```
 
 # Create some hosts
 
 ```bash
-tapper-testrun newhost --active --queue x86 --name einstein
-tapper-testrun newhost --active --queue x86 --name hawking
-tapper-testrun newhost --active --queue x86 --name newton
+tapper host-new --active --queue x86 --name einstein
+tapper host-new --active --queue x86 --name hawking
+tapper host-new --active --queue x86 --name newton
 
-tapper-testrun newhost --active --queue arm --name ali
-tapper-testrun newhost --active --queue arm --name hug
-tapper-testrun newhost --active --queue arm --name dekkers
+tapper host-new --active --queue arm --name ali
+tapper host-new --active --queue arm --name hug
+tapper host-new --active --queue arm --name dekkers
 ```
 
 We should now have a small pool organized in 2 queues:
 
 ```bash
-tapper-testrun listhost -v
+tapper host-list -v
    ID |     Name | Features   |      Active | Testrun ID | Comment | Queues
 ===========================================================================
     4 |      ali |            |      active |       free |         | arm
@@ -84,7 +84,7 @@ tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example02
 # View currently scheduled testruns:
 
 ```bash
-tapper-testrun list --schedule --verbose
+tapper testrun-list --schedule --verbose
 ```
 
 or at http://localhost:3000/tapper/testruns
