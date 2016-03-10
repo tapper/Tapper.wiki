@@ -21,6 +21,8 @@ Here we
 
 ## Prepare MySQL for UTF-8 needs
 
+**Attention: THESE SETTINGS WILL REQUIRE YOU TO USE THE PREPARED TWEAKED MYSQL FILE!**
+
 Add these lines into your /etc/mysql/my.cnf under the ```[mysqld]``` group:
 
 ```ini
