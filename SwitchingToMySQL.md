@@ -164,15 +164,29 @@ benchmarkanything:
   REALLY DROP AND RE-CREATE DATABASE TABLES [DBI:mysql:database=benchmarkanything] (y/N): y
 ```
 
-## Optional: tweak the "create table" script
+## Optional: use an already prepared tweaked "create table" script for UTF-8
 
-Read [[TweakingSQL]], create your DB like described there and do NOT create the db during ```tapper init```, i.e., answer NO to these questions:
+The ```Tapper::Schema``` module comes with a separate mysql create table file, you can use that and later you do **NOT** create the db during ```tapper init```, i.e., answer NO to the testrundb question:
+
+```bash
+  $ mysql -u tapper -pverysecret testrundb < $(perl -MTapper::Schema -MFile::ShareDir=module_dir -E 'print module_dir("Tapper::Schema")')/extra/testrundb-4.001043-mysql.sql
+  $ tapper init --default
+  [... many lines with "SKIP...already exists"]
+  REALLY DROP AND RE-CREATE DATABASE TABLES [DBI:mysql:database=testrundb] (y/N)? N
+  REALLY DROP AND RE-CREATE DATABASE TABLES [DBI:mysql:database=benchmarkanything] (y/N): y
+```
+
+## Optional: tweak the "create table" script on your own
+
+* Read [[TweakingSQL]], create your DB like described there and
+* create the database with ```mysql -u tapper -pverysecret testrundb < patched-testrundb.sql```
+* and do **NOT** create the db during ```tapper init```, i.e., answer NO to the testrundb question:
 
 ```bash
   $ tapper init --default
   [... many lines with "SKIP...already exists"]
   REALLY DROP AND RE-CREATE DATABASE TABLES [DBI:mysql:database=testrundb] (y/N)? N
-  REALLY DROP AND RE-CREATE DATABASE TABLES [DBI:mysql:database=benchmarkanything] (y/N): N
+  REALLY DROP AND RE-CREATE DATABASE TABLES [DBI:mysql:database=benchmarkanything] (y/N): y
 ```
 
 # Clean up
