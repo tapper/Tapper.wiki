@@ -26,7 +26,7 @@ vi Tapper-Schema-TestrunDB-4.001043-MySQL.sql
 # patch manually whatever you consider important
 ```
 
-## Step 3 - Create DB using the modified SQL
+## Step 3 - Create DB
 
 ```bash
   $ mysql -u root -p
@@ -36,4 +36,9 @@ vi Tapper-Schema-TestrunDB-4.001043-MySQL.sql
     mysql> quit;
 ```
 
-TO BE CONTINUED...
+## Step 4 - Create tables using the modified SQL
+
+```bash
+mysql -u tapper -pverysecret testrundb < Tapper-Schema-TestrunDB-4.001043-MySQL.sql
+```
+
