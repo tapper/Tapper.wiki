@@ -24,10 +24,29 @@ Here we
 Add these lines into your /etc/mysql/my.cnf under the ```[mysqld]``` group:
 
 ```ini
-[mysqld]
-innodb_large_prefix = on
-innodb_file_per_table = on
-innodb_file_format = Barracuda
+    [client]
+    # 2016-03 - [client] - Tapper and BenchmarkAnything with UTF-8
+    default-character-set = utf8mb4
+
+    [mysqld]
+    # 2016-03 - [mysqld] - Tapper and BenchmarkAnything with UTF-8
+    innodb_large_prefix             = on
+    innodb_file_per_table           = on
+    innodb_file_format              = Barracuda
+    innodb_log_buffer_size          = 32M
+    innodb_buffer_pool_size         = 512M
+    innodb_log_file_size            = 128M
+    max_connections                 = 1000
+    connect_timeout                 = 300
+    # UTF-8
+    character-set-client-handshake  = FALSE
+    character-set-server            = utf8mb4
+    collation-server                = utf8mb4_unicode_ci
+    init-connect                    = 'SET NAMES utf8'
+
+    [mysql]
+    # 2016-03 - [mysql] - Tapper and BenchmarkAnything with UTF-8
+    default-character-set = utf8mb4
 ```
 
 and restart mysql, e.g., with:
@@ -52,7 +71,7 @@ If you want to delete an existing database, then do that:
 
 ```bash
   $ mysql -u root -p
-  $ mysql> create database if not exists testrundb CHARACTER SET utf8 COLLATE utf8_general_ci;
+  $ mysql> create database if not exists testrundb;
     mysql> grant all on `testrundb`.* to `tapper`@localhost identified by 'verysecret';
     mysql> quit;
 ```
@@ -61,7 +80,7 @@ If you want to delete an existing database, then do that:
 
 ```bash
   $ mysql -u root -p
-  $ mysql> create database if not exists benchmarkanything CHARACTER SET utf8 COLLATE utf8_general_ci;
+  $ mysql> create database if not exists benchmarkanything;
     mysql> grant all on `benchmarkanything`.* to `benchmarker`@localhost identified by 'secret';
     mysql> quit;
 ```
@@ -136,13 +155,24 @@ benchmarkanything:
 
 ## Re-initialize Tapper with the new databases
 
-**Careful!**
+**Careful! Here you delete your existing data.**
 
 ```bash
   $ tapper init --default
   [... many lines with "SKIP...already exists"]
   REALLY DROP AND RE-CREATE DATABASE TABLES [DBI:mysql:database=testrundb] (y/N)? y
   REALLY DROP AND RE-CREATE DATABASE TABLES [DBI:mysql:database=benchmarkanything] (y/N): y
+```
+
+## Optional: tweak the "create table" script
+
+Read [[TweakingSQL]], create your DB like described there and do NOT create the db during ```tapper init```, i.e., answer NO to these questions:
+
+```bash
+  $ tapper init --default
+  [... many lines with "SKIP...already exists"]
+  REALLY DROP AND RE-CREATE DATABASE TABLES [DBI:mysql:database=testrundb] (y/N)? N
+  REALLY DROP AND RE-CREATE DATABASE TABLES [DBI:mysql:database=benchmarkanything] (y/N): N
 ```
 
 # Clean up
