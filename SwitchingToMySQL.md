@@ -185,6 +185,8 @@ The ```Tapper::Schema``` module comes with a separate mysql create table file, y
 
 ## Optional: tweak the "create table" script on your own
 
+If you don't want to use the shipped SQL init script this is the way to do it completely on your own:
+
 * Read [[TweakingSQL]], create your DB like described there and
 * create the database with ```mysql -u tapper -pverysecret testrundb < patched-testrundb.sql```
 * and do **NOT** create the db during ```tapper init```, i.e., answer NO to the testrundb question:
