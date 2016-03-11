@@ -64,7 +64,7 @@ and restart mysql, e.g., with:
 
 ## Optional: drop existing Tapper database
 
-**Careful!**
+**Careful! Here you delete your existing data.**
 
 If you want to delete an existing database, then do this:
 
@@ -173,6 +173,8 @@ benchmarkanything:
 
 ## Optional: use an already prepared tweaked "create table" script for UTF-8
 
+**Careful! Here you delete your existing data.**
+
 The ```Tapper::Schema``` module comes with a separate mysql create table file, you can use that and later you do **NOT** create the db during ```tapper init```, i.e., answer NO to the testrundb question:
 
 ```bash
@@ -184,6 +186,8 @@ The ```Tapper::Schema``` module comes with a separate mysql create table file, y
 ```
 
 ## Optional: tweak the "create table" script on your own
+
+**Careful! Here you delete your existing data.**
 
 If you don't want to use the shipped SQL init script this is the way to do it completely on your own:
 
@@ -198,8 +202,12 @@ If you don't want to use the shipped SQL init script this is the way to do it co
   REALLY DROP AND RE-CREATE DATABASE TABLES [DBI:mysql:database=benchmarkanything] (y/N): y
 ```
 
-# Clean up
+# Done
+
+## Clean up
 
 You can now either throw away the ```benchmarkanything.sqlite``` and ```testrundb.sqlite``` files in ```~/.tapper/```, or try to migrate their content - which is unfortunately a bit more complicated and not documented here.
+
+## Restart Tapper
 
 You can now restart the Tapper daemons and maybe re-run some of the [[HelloWorld]] examples to re-fill your database.
