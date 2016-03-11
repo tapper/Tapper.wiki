@@ -11,7 +11,7 @@
 
 You should have installed all Tapper modules, e.g., by following the [[HelloWorld]] instructions.
 
-## Step 1 - Dumping create statements
+## Step 1 - Dump the "create tables" SQL
 
 ```bash
 mkdir -p /tmp/my-tweaked-tapper-tables
@@ -25,6 +25,8 @@ perl -MTapper::Schema::TestrunDB -MTapper::Model=model -e 'model->create_ddl_dir
 vi Tapper-Schema-TestrunDB-4.001043-MySQL.sql
 # patch manually whatever you consider important
 ```
+
+Remember that the relational structure, constraints, etc. should still match the schema as defined in [[Tapper::Schema::TestrunDB | https://metacpan.org/release/Tapper-Schema]].
 
 ## Step 3 - Create DB
 
