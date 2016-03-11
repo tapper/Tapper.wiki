@@ -150,10 +150,11 @@ to fetch values from the test results db.
        5
 ```
 
-## Benchmarks
+## Benchmarks - part 1: the super-generic but slow way
 
-The mechanism is the same, just the templates are more complex,
-e.g. to select values that are deeper embedded in the test results:
+The query mechanism is the same as above, just the templates are more
+complex, e.g. to select values that are deeper embedded in the test
+results:
 
 ```bash
   $ cat benchmarks.tt | netcat localhost 7358
@@ -192,8 +193,204 @@ You can also directly pipe such a result into gnuplot:
   $ eog example-03-benchmarks.png
 ```
 
-See http://template-toolkit.org for more information about the
-template language.
+See [[this presentation | http://tapper-testing.org/docs/linuxcon_eu_2011_linux_and_virtualization_testing_with_tapper.pdf]] pages 110-127 for more information about the query language.
+
+## Benchmarks - part 2: the [[BenchmarkAnything|http://benchmarkanything.org/]] subsystem
+
+There is a special schema for embedding benchmarks in test reports. Those numbers are stored in a separate database specialized on that. The cmdline frontend is ``benchmarkanything-storage```.
+
+* Show the metric names collected so far:
+
+```bash
+ $ benchmarkanything-storage listnames            # json output
+ $ benchmarkanything-storage listnames -o flat    # plain text suited for shell tools
+    hello-world.example.bogomips
+    tap.summary.section.example_03_benchmarks.all_passed
+    tap.summary.section.example_03_benchmarks.has_errors
+    tap.summary.section.example_03_benchmarks.has_problems
+    tap.summary.section.example_03_benchmarks.failed
+    tap.summary.section.example_03_benchmarks.parse_errors
+    tap.summary.section.example_03_benchmarks.total
+    tap.summary.section.example_03_benchmarks.passed
+    tap.summary.section.example_03_benchmarks.skipped
+    tap.summary.section.example_03_benchmarks.todo
+    tap.summary.section.example_03_benchmarks.todo_passed
+    tap.summary.section.example_03_benchmarks.status
+    tap.summary.section.example_03_benchmarks.success_ratio
+    tap.summary.suite.example-03-benchmarks.all_passed
+    tap.summary.all.all_passed
+    tap.summary.suite.example-03-benchmarks.has_errors
+    tap.summary.all.has_errors
+    tap.summary.suite.example-03-benchmarks.has_problems
+    tap.summary.all.has_problems
+    tap.summary.suite.example-03-benchmarks.failed
+    tap.summary.all.failed
+    tap.summary.suite.example-03-benchmarks.parse_errors
+    tap.summary.all.parse_errors
+    tap.summary.suite.example-03-benchmarks.total
+    tap.summary.all.total
+    tap.summary.suite.example-03-benchmarks.passed
+    tap.summary.all.passed
+    tap.summary.suite.example-03-benchmarks.skipped
+    tap.summary.all.skipped
+    tap.summary.suite.example-03-benchmarks.todo
+    tap.summary.all.todo
+    tap.summary.suite.example-03-benchmarks.todo_passed
+    tap.summary.all.todo_passed
+    tap.summary.suite.example-03-benchmarks.success_ratio
+    tap.summary.all.success_ratio
+```
+
+You see some benchmark metric ```hello-world.example.bogomips``` and
+lots of metrics from evaluating all incoming TAP which is differently
+aggregated: by ```section```, by ```suite``` (with suitename part of
+metric), and overall per report ```all``` (with suite name as
+additional key to the data points, not shown here).
+
+* Show the unique additional keys
+
+```bash
+ $ benchmarkanything-storage listkeys
+   [
+      "tapper_report",
+      "foo",
+      "bar",
+      "tapper_reportgroup_arbitrary",
+      "tapper_report_success",
+      "sleeptime",
+      "tapper_suite_name"
+   ]
+```
+
+* Show a single data point
+
+```bash
+ $ benchmarkanything-storage search --id 1 -o yaml
+```
+```yaml
+   ---
+   NAME: 'hello-world.example.bogomips'
+   VALUE: '4792.76'
+   bar: '9.75'
+   foo: '12.34'
+   sleeptime: '3.00'
+   tapper_report: '3'
+   tapper_report_success: '1'
+   tapper_reportgroup_arbitrary: 73772c8d43171677503d0d4c5aa6c372
+```
+
+This is a data point of the metric NAME
+```'hello-world.example.bogomips```, having the VALUE ```'4792.76```
+and some additional describing key/value pairs. UPPERCASE keys are
+reserved by convention, all other additional keys are free to use.
+
+* Show some stats:
+
+```bash
+ $ benchmarkanything-storage stats -o yaml
+```
+```yaml
+   ---
+   count_datapointkeys: 595
+   count_datapoints: 245
+   count_keys: 7
+   count_metrics: 35
+```
+
+Here you see we have 35 metrics names, 245 single data points, 7
+unique additional key/value pairs which distributed over all data
+points make it to 595 key/value pairs overall.
+
+* Get data points of a particular metric NAME
+
+We use queries formatted in JSON:
+
+```bash
+ $ echo '{"where":[["=","NAME","hello-world.example.bogomips"]]}' | benchmarkanything-storage search -o yaml
+```
+```yaml
+---
+- CREATED: 2016-03-11 09:38:47
+  NAME: 'hello-world.example.bogomips'
+  UNIT: ~
+  VALUE: '4792.76'
+  VALUE_ID: 1
+- CREATED: 2016-03-11 09:39:16
+  NAME: 'hello-world.example.bogomips'
+  UNIT: ~
+  VALUE: '4792.76'
+  VALUE_ID: 36
+- CREATED: 2016-03-11 09:40:19
+  NAME: 'hello-world.example.bogomips'
+  UNIT: ~
+  VALUE: '4800.76'
+  VALUE_ID: 71
+- CREATED: 2016-03-11 09:41:04
+  NAME: 'hello-world.example.bogomips'
+  UNIT: ~
+  VALUE: '4790.76'
+  VALUE_ID: 106
+- CREATED: 2016-03-11 09:41:49
+  NAME: 'hello-world.example.bogomips'
+  UNIT: ~
+  VALUE: '4802.76'
+  VALUE_ID: 141
+- CREATED: 2016-03-11 09:42:34
+  NAME: 'hello-world.example.bogomips'
+  UNIT: ~
+  VALUE: '4795.76'
+  VALUE_ID: 176
+- CREATED: 2016-03-11 09:43:20
+  NAME: 'hello-world.example.bogomips'
+  UNIT: ~
+  VALUE: '4798.76'
+  VALUE_ID: 211
+```
+
+* Get data points of a TAP summary metric (the success ratio of
+  "passed" to "total" sub tests):
+
+```bash
+ $ echo '{"select":["tapper_suite_name"],"where":[["=","NAME","tap.summary.all.success_ratio"]]}' \
+      | benchmarkanything-storage search
+```
+```json
+   [
+      {
+         "VALUE_ID" : 35,
+         "UNIT" : null,
+         "NAME" : "tap.summary.all.success_ratio",
+         "CREATED" : "2016-03-11 09:38:49",
+         "tapper_suite_name" : "example-03-benchmarks",
+         "VALUE" : "100.00"
+      },
+      {
+         "tapper_suite_name" : "example-03-benchmarks",
+         "CREATED" : "2016-03-11 09:39:18",
+         "VALUE" : "83.33",
+         "UNIT" : null,
+         "VALUE_ID" : 70,
+         "NAME" : "tap.summary.all.success_ratio"
+      },
+   ...
+   ]
+```
+
+Now do with it whatever you need. On command line I can suggest
+[[dpath | https://metacpan.org/pod/distribution/App-DPath/bin/dpath]]
+
+```bash
+ $ echo '{"select":["tapper_suite_name"],"where":[["=","NAME","tap.summary.all.success_ratio"]]}' \
+      | benchmarkanything-storage search \
+      | dpath -i json //VALUE -o flat
+   100.00
+   83.33
+   100.00
+   100.00
+   100.00
+   100.00
+   100.00
+```
 
 # Done.
 
