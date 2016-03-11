@@ -1,6 +1,16 @@
 (Last verified at 2016-03-03 by [renormalist](https://github.com/renormalist))
+###### Table of Contents
+* [Overview](#overview)
+* [Install Tapper](#install)
+* [Initialize Tapper](#init)
+* [Start daemons](#start)
+* [Execute tests](#tests)
+* [Evaluate tests](#evaltests)
+* [Evaluate benchmarks (part 1)](#evalbenchmarks1)
+* [Evaluate benchmarks (part 2)](#evalbenchmarks2)
 
 # Overview
+<a name="overview"/>
 
 1. Build a Tapper from CPAN only
 
@@ -13,6 +23,7 @@
 Essentially it's the test result database without automation.
 
 # Install
+<a name="install"/>
 
 ## Install libraries
 
@@ -56,6 +67,7 @@ $ cpanm Task::Tapper::Hello::World
 ```
 
 # Initialize Tapper
+<a name="init"/>
 
 ```bash
 $ tapper init --default
@@ -64,6 +76,7 @@ $ tapper init --default
 # Try Tapper
 
 ## Start Tapper daemons
+<a name="start"/>
 
 You need several daemons running, e.g. in several terminals.
 
@@ -86,6 +99,7 @@ You need several daemons running, e.g. in several terminals.
 ```
 
 ## Execute tests
+<a name="tests"/>
 
 ### Set your environment
 
@@ -133,6 +147,7 @@ The utility libraries should be accessible, here we made
 
 
 ## Evaluate tests
+<a name="evaltests"/>
 
 The query API works by sending templates to the server which are
 evaluated and sent back. Inside the templates you use a query language
@@ -151,6 +166,7 @@ to fetch values from the test results db.
 ```
 
 ## Benchmarks - part 1: the super-generic but slow way
+<a name="evalbenchmarks1"/>
 
 The query mechanism is the same as above, just the templates are more
 complex, e.g. to select values that are deeper embedded in the test
@@ -196,6 +212,7 @@ You can also directly pipe such a result into gnuplot:
 See [[this presentation | http://tapper-testing.org/docs/linuxcon_eu_2011_linux_and_virtualization_testing_with_tapper.pdf]] pages 110-127 for more information about the query language.
 
 ## Benchmarks - part 2: the [[BenchmarkAnything|http://benchmarkanything.org/]] subsystem
+<a name="evalbenchmarks2"/>
 
 There is a special schema for embedding benchmarks in test reports. Those numbers are stored in a separate database specialized on that. The cmdline frontend is ``benchmarkanything-storage```.
 
