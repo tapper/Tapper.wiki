@@ -11,6 +11,8 @@ Here we
 
 3. re-run ```tapper init``` to initialize the databases with tables
 
+Optionally these instructions show how to set up the database for full UTF-8 use (requiring mysql 5.6+).
+
 # Prepare MySQL
 
 ## Install MySQL
@@ -19,11 +21,11 @@ Here we
   $ sudo apt-get install mysql-server-5.6 mysql-client-5.6
 ```
 
-## Prepare MySQL for UTF-8 needs
+## Optional: Prepare MySQL for UTF-8 needs
 
-**Attention: THESE SETTINGS WILL REQUIRE YOU TO USE THE PREPARED TWEAKED MYSQL FILE!**
+**Attention: These settings will require you to use the prepared tweaked MySQL create-tables file down below!**
 
-Add these lines into your /etc/mysql/my.cnf under the ```[mysqld]``` group:
+Add these lines into your /etc/mysql/my.cnf under the  respective ```[mysqld]```, ```[mysql]```, or ```[client]``` group, respectively:
 
 ```ini
     [client]
@@ -35,16 +37,16 @@ Add these lines into your /etc/mysql/my.cnf under the ```[mysqld]``` group:
     innodb_large_prefix             = on
     innodb_file_per_table           = on
     innodb_file_format              = Barracuda
+    character-set-client-handshake  = FALSE
+    character-set-server            = utf8mb4
+    collation-server                = utf8mb4_unicode_ci
+    init-connect                    = 'SET NAMES utf8'
+    # random tweaks for higher traffic needs
     innodb_log_buffer_size          = 32M
     innodb_buffer_pool_size         = 512M
     innodb_log_file_size            = 128M
     max_connections                 = 1000
     connect_timeout                 = 300
-    # UTF-8
-    character-set-client-handshake  = FALSE
-    character-set-server            = utf8mb4
-    collation-server                = utf8mb4_unicode_ci
-    init-connect                    = 'SET NAMES utf8'
 
     [mysql]
     # 2016-03 - [mysql] - Tapper and BenchmarkAnything with UTF-8
@@ -61,7 +63,7 @@ and restart mysql, e.g., with:
 
 **Careful!**
 
-If you want to delete an existing database, then do that:
+If you want to delete an existing database, then do this:
 
 ```bash
   $ mysql -u root -p
