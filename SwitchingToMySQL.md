@@ -2,8 +2,11 @@
 
 This is a follow-up to [[HelloWorld]]. Prepare that first and then come back here.
 
+Stop all running Tapper daemons.
+
 The example config ```~/.tapper/tapper.cfg``` already comes with commented out configuration for using MySQL.
-Here we
+
+In this HOWTO here we
 
 1. prepare a MySQL database,
 
@@ -196,3 +199,5 @@ The ```Tapper::Schema``` module comes with a separate mysql create table file, y
 # Clean up
 
 You can now either throw away the ```benchmarkanything.sqlite``` and ```testrundb.sqlite``` files in ```~/.tapper/```, or try to migrate their content - which is unfortunately a bit more complicated and not documented here.
+
+You can now restart the Tapper daemons and maybe re-run some of the [[HelloWorld]] examples to re-fill your database.
