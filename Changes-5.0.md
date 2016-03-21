@@ -1,4 +1,8 @@
-Changes for the next release (currently ongoing):
+* Zik-Zak... We make everything you need and you need everything we make.
+
+  -- Max Headroom (1987)
+
+## Tapper release 5.0 codename "Max Headroom" 2016-03-21
 
 * Complete benchmarking sub system, consisting of 
   * key/value schema to describe data points, usually for benchmark results
