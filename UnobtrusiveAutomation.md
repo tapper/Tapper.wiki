@@ -1,6 +1,5 @@
 # Overview
 
-
 This is a follow-up to [[HelloWorld]]. Prepare that first and then come back here.
 
 # Install scheduler
@@ -83,20 +82,43 @@ tapper testplan-new --file ~/.tapper/testplans/topic/helloworld/example02
 
 # View currently scheduled testruns:
 
+The above test *plans* fan out into multiple test *runs* potentially running on different machines, different programs, etc. What single test runs are now scheduled, or running or finished can be viewed with:
+
 ```bash
 tapper testrun-list --schedule --verbose
+tapper testrun-list --running --verbose
+tapper testrun-list --finished --verbose
 ```
 
 or at http://localhost:3000/tapper/testruns
 
-# View results
+# Start single testrun
 
-at http://localhost:3000/tapper/reports
+To queue in a single test run with a program on some queue or host, you can use *testrun-new*:
+
+```bash
+tapper testrun-new --topic HelloWorld --queue x86 --requested_host einstein --macroprecond ~/.tapper/hello-world/macropreconditions/run-hello-world-tests.mpc
+```
+
+Note that it's a macro precondition, allowing you to write dynamic precondition templates parameterized with -Dkey=value very similar to the test plans above. The difference is that test runs are restricted to a single test program - it is the actual scheduling granularity unit. Testruns can be used for continuous execution, just append *--auto_rerun*:
+
+```bash
+tapper testrun-new --topic HelloWorld --queue x86 --requested_host einstein --macroprecond ~/.tapper/hello-world/macropreconditions/run-hello-world-tests.mpc --auto_rerun
+```
+
+# View results and testruns
+
+at 
+
+* [[http://localhost:3000/tapper/reports]]
+* [[http://localhost:3000/tapper/testruns]]
+* [[http://localhost:3000/tapper/testplan]]
+* [[http://localhost:3000/tapper/continuoustestruns]]
 
 # Done.
 
 That was an easy introduction to the automation. Here we started
-our testruns locally. 
+our testruns locally.
 
 Tapper can also set up machines from scratch by letting them
 boot via NFS and TFTP, let them self-install, reboot and execute its tests.
