@@ -100,11 +100,19 @@ To queue in a single test run with a program on some queue or host, you can use 
 tapper testrun-new --topic HelloWorld --queue x86 --requested_host einstein --macroprecond ~/.tapper/hello-world/macropreconditions/run-hello-world-tests.mpc
 ```
 
-Note that it's a macro precondition, allowing you to write dynamic precondition templates parameterized with -Dkey=value very similar to the test plans above. The difference is that test runs are restricted to a single test program - it is the actual scheduling granularity unit. Testruns can be used for continuous execution, just append *--auto_rerun*:
+Note that it's a macro precondition, allowing you to write dynamic precondition templates parameterized with -Dkey=value very similar to the test plans above. The difference is that test runs are the actual scheduling unit running on one particular host and usually running a single test program. A testplan is an organizational structure to wrap multiple tests into a common, well, plan.
+
+# Continuous testruns
+
+Test *runs* can be used for continuous execution, just append *--auto_rerun*:
 
 ```bash
 tapper testrun-new --topic HelloWorld --queue x86 --requested_host einstein --macroprecond ~/.tapper/hello-world/macropreconditions/run-hello-world-tests.mpc --auto_rerun
 ```
+
+This means that when this test run actually gets started (state switches from "schedule" into "running"), a copy of the original testrun preconditions is put into the same queue on top again (again with the auto_rerun flag). When that copy testrun is scheduled depends on the other testruns in that queue, other queues, host availability, etc.
+
+Please note, that the *macro* expansion has already happened during creation of the first such testrun, so the rerun preconditions will be the very same as the first testrun. If you need dynamic preconditions evaluated when the test gets scheduled you need "precondition producers", as described in the [[Tapper manual | http://tapper-testing.org/docs/tapper-manual.pdf]] section 6.17 "Precondition Producers", pg 46ff.
 
 # View results and testruns
 
