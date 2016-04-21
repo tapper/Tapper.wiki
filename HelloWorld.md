@@ -31,6 +31,7 @@ Essentially it's the test result database without automation.
 sudo apt-get install gcc
 sudo apt-get install make
 sudo apt-get install libsqlite3-dev
+sudo apt-get install libpq-dev
 sudo apt-get install libexpat1-dev
 sudo apt-get install libxml2-dev
 sudo apt-get install libz-dev
