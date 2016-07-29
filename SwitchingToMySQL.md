@@ -170,6 +170,7 @@ benchmarkanything:
   REALLY DROP AND RE-CREATE DATABASE TABLES [DBI:mysql:database=testrundb] (y/N)? y
   REALLY DROP AND RE-CREATE DATABASE TABLES [DBI:mysql:database=benchmarkanything] (y/N): y
 ```
+If that fails then you probably prepared your database for correct UTF-8 handling, so better use the next chapter.
 
 ## Optional: use an already prepared tweaked "create table" script for UTF-8
 
