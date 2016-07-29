@@ -31,22 +31,23 @@ Essentially it's the test result database without automation.
 sudo apt-get install gcc
 sudo apt-get install make
 sudo apt-get install libsqlite3-dev
-sudo apt-get install libpq-dev
+sudo apt-get install libpq-dev # probably really needed currently
 sudo apt-get install libexpat1-dev
 sudo apt-get install libxml2-dev
 sudo apt-get install libz-dev
 sudo apt-get install libgmp-dev
+sudo apt-get install curl
 ```
 
 ## Install your own Perl
 
 ```bash
-$ curl -kL http://install.perlbrew.pl | bash
-$ source ~/perl5/perlbrew/etc/bashrc
-  # (and also add this line to your ~/.bashrc)
-$ perlbrew install perl-5.22.1
-$ perlbrew switch perl-5.22.1
-$ curl -L http://cpanmin.us | perl - App::cpanminus
+curl -kL http://install.perlbrew.pl | bash
+source ~/perl5/perlbrew/etc/bashrc
+# (and also add this line to your ~/.bashrc)
+perlbrew install perl-5.22.2
+perlbrew switch perl-5.22.2
+curl -L http://cpanmin.us | perl - App::cpanminus
 ```
 
 ## Install Tapper
@@ -54,7 +55,7 @@ $ curl -L http://cpanmin.us | perl - App::cpanminus
 Some workarounds, until we know better:
 
 ```bash
-cpanm --force Template::Plugin::Autoformat
+cpanm Template::Plugin::Autoformat
 cpanm JSON
 cpanm Type::Tiny
 cpanm Catalyst::Action::RenderView
